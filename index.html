@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Daily Life Companion</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Smart Daily Life Companion</h1>
+            <button id="theme-toggle">🌙</button>
+        </header>
+
+        <section class="mood-tracker">
+            <h2>How are you feeling today?</h2>
+            <div class="mood-buttons">
+                <button class="mood-btn" data-mood="happy">😊 Happy</button>
+                <button class="mood-btn" data-mood="productive">🚀 Productive</button>
+                <button class="mood-btn" data-mood="stressed">😰 Stressed</button>
+                <button class="mood-btn" data-mood="tired">😴 Tired</button>
+                <button class="mood-btn" data-mood="neutral">😐 Neutral</button>
+            </div>
+            <div id="mood-message" class="mood-message"></div>
+        </section>
+
+        <section class="task-planner">
+            <h2>Daily Tasks</h2>
+            <div class="task-input">
+                <input type="text" id="task-input" placeholder="Add a new task...">
+                <button id="add-task-btn">Add Task</button>
+            </div>
+            <ul id="task-list" class="task-list"></ul>
+        </section>
+
+        <section class="progress-tracker">
+            <h2>Daily Progress</h2>
+            <div class="progress-bar">
+                <div id="progress-fill" class="progress-fill"></div>
+            </div>
+            <p id="progress-text">0% Complete</p>
+        </section>
+
+        <section class="suggestion-box">
+            <h2>Smart Suggestions</h2>
+            <div id="suggestion" class="suggestion"></div>
+            <button id="new-quote-btn">Get Motivational Quote</button>
+            <div id="quote" class="quote"></div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

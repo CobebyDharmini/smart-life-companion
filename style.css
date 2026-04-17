@@ -1,0 +1,336 @@
+/* Smart Daily Life Companion - Styles */
+
+/* Reset and Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: #333;
+    transition: background 0.5s ease, color 0.5s ease;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+body.dark {
+    background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+    color: #ecf0f1;
+}
+
+/* Container */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.9);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+}
+
+body.dark .container {
+    background: rgba(44, 62, 80, 0.9);
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+h1 {
+    font-size: 2.5rem;
+    font-weight: 300;
+    color: #667eea;
+}
+
+body.dark h1 {
+    color: #ecf0f1;
+}
+
+#theme-toggle {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+#theme-toggle:hover {
+    transform: scale(1.1);
+}
+
+/* Sections */
+section {
+    margin-bottom: 40px;
+    padding: 20px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.7);
+    transition: all 0.3s ease;
+}
+
+body.dark section {
+    background: rgba(52, 73, 94, 0.7);
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 20px;
+    color: #667eea;
+}
+
+body.dark h2 {
+    color: #ecf0f1;
+}
+
+/* Mood Tracker */
+.mood-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.mood-btn {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 25px;
+    background: #f8f9fa;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+}
+
+.mood-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.mood-btn.active {
+    background: #667eea;
+    color: white;
+}
+
+body.dark .mood-btn {
+    background: #34495e;
+    color: #ecf0f1;
+}
+
+.mood-message {
+    font-size: 1.2rem;
+    font-style: italic;
+    opacity: 0;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+/* Task Planner */
+.task-input {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+#task-input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #e9ecef;
+    border-radius: 25px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease;
+}
+
+#task-input:focus {
+    outline: none;
+    border-color: #667eea;
+}
+
+body.dark #task-input {
+    background: #34495e;
+    border-color: #5dade2;
+    color: #ecf0f1;
+}
+
+#add-task-btn {
+    padding: 12px 20px;
+    background: #667eea;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+#add-task-btn:hover {
+    background: #5a67d8;
+    transform: translateY(-2px);
+}
+
+.task-list {
+    list-style: none;
+}
+
+.task-item {
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    animation: slideIn 0.3s ease;
+}
+
+body.dark .task-item {
+    background: rgba(52, 73, 94, 0.8);
+}
+
+.task-item:hover {
+    transform: translateX(5px);
+}
+
+.task-text {
+    flex: 1;
+    margin-right: 10px;
+}
+
+.task-text.completed {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.task-checkbox {
+    margin-right: 10px;
+    transform: scale(1.2);
+}
+
+.task-actions button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: 5px;
+    font-size: 1.2rem;
+    transition: color 0.3s ease;
+}
+
+.task-actions .edit-btn {
+    color: #ffa500;
+}
+
+.task-actions .delete-btn {
+    color: #e74c3c;
+}
+
+.task-actions button:hover {
+    transform: scale(1.2);
+}
+
+/* Progress Tracker */
+.progress-bar {
+    width: 100%;
+    height: 20px;
+    background: #e9ecef;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 10px;
+}
+
+body.dark .progress-bar {
+    background: #34495e;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    width: 0%;
+    transition: width 0.5s ease;
+    border-radius: 10px;
+}
+
+#progress-text {
+    text-align: center;
+    font-weight: bold;
+}
+
+/* Suggestion Box */
+.suggestion {
+    font-size: 1.1rem;
+    margin-bottom: 20px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    border-left: 5px solid #667eea;
+}
+
+body.dark .suggestion {
+    background: rgba(52, 73, 94, 0.8);
+    border-left-color: #5dade2;
+}
+
+#new-quote-btn {
+    padding: 10px 15px;
+    background: #28a745;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-bottom: 15px;
+    transition: all 0.3s ease;
+}
+
+#new-quote-btn:hover {
+    background: #218838;
+    transform: translateY(-2px);
+}
+
+.quote {
+    font-style: italic;
+    font-size: 1.1rem;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+}
+
+body.dark .quote {
+    background: rgba(52, 73, 94, 0.8);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    .mood-buttons {
+        justify-content: center;
+    }
+
+    .task-input {
+        flex-direction: column;
+    }
+
+    #add-task-btn {
+        align-self: flex-end;
+    }
+}
